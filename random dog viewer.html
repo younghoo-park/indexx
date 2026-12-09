@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 랜덤 댕댕이 🐶</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 둥글둥글하고 귀여운 한국어 폰트 (Jua & Gowun Dodum) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            title: ['"Jua"', 'sans-serif'],
+            body: ['"Gowun Dodum"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              bg: '#FFF8EE',
+              card: '#FFFDF9',
+              soft: '#FDEEDB',
+              border: '#F3DFC8',
+            },
+            choco: {
+              dark: '#5C4033',
+              medium: '#8C6249',
+              light: '#B38B71',
+            },
+            peach: {
+              main: '#FF9E7D',
+              hover: '#FF865E',
+              active: '#F07148',
+              shadow: '#E57A57',
+            }
+          },
+          keyframes: {
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-6deg)' },
+              '50%': { transform: 'rotate(6deg)' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            popIn: {
+              '0%': { opacity: '0', transform: 'scale(0.95)' },
+              '100%': { opacity: '1', transform: 'scale(1)' },
+            }
+          },
+          animation: {
+            wiggle: 'wiggle 1.2s ease-in-out infinite',
+            floatSlow: 'floatSlow 3s ease-in-out infinite',
+            popIn: 'popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-cream-bg text-choco-dark font-body flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-x-hidden select-none">
+
+  <!-- 배경 장식용 귀여운 강아지 발바닥 SVG 패턴 -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden opacity-25 z-0" aria-hidden="true">
+    <svg class="absolute top-8 left-8 w-16 h-16 text-peach-main -rotate-12 animate-floatSlow" viewBox="0 0 64 64" fill="currentColor">
+      <ellipse cx="32" cy="42" rx="14" ry="11" />
+      <circle cx="15" cy="27" r="6" />
+      <circle cx="26" cy="19" r="6.5" />
+      <circle cx="38" cy="19" r="6.5" />
+      <circle cx="49" cy="27" r="6" />
+    </svg>
+    <svg class="absolute bottom-12 right-10 w-24 h-24 text-choco-light rotate-12 animate-floatSlow" style="animation-delay: 1s;" viewBox="0 0 64 64" fill="currentColor">
+      <ellipse cx="32" cy="42" rx="14" ry="11" />
+      <circle cx="15" cy="27" r="6" />
+      <circle cx="26" cy="19" r="6.5" />
+      <circle cx="38" cy="19" r="6.5" />
+      <circle cx="49" cy="27" r="6" />
+    </svg>
+    <svg class="hidden sm:block absolute top-1/4 right-16 w-12 h-12 text-peach-main rotate-45" viewBox="0 0 64 64" fill="currentColor">
+      <ellipse cx="32" cy="42" rx="14" ry="11" />
+      <circle cx="15" cy="27" r="6" />
+      <circle cx="26" cy="19" r="6.5" />
+      <circle cx="38" cy="19" r="6.5" />
+      <circle cx="49" cy="27" r="6" />
+    </svg>
+    <svg class="hidden sm:block absolute bottom-1/4 left-14 w-14 h-14 text-choco-light -rotate-30" viewBox="0 0 64 64" fill="currentColor">
+      <ellipse cx="32" cy="42" rx="14" ry="11" />
+      <circle cx="15" cy="27" r="6" />
+      <circle cx="26" cy="19" r="6.5" />
+      <circle cx="38" cy="19" r="6.5" />
+      <circle cx="49" cy="27" r="6" />
+    </svg>
+  </div>
+
+  <!-- 메인 중앙 카드 컨테이너 -->
+  <main class="relative z-10 w-full max-w-lg bg-cream-card border-4 border-cream-border rounded-[2.25rem] shadow-[0_14px_34px_-10px_rgba(140,98,73,0.18)] p-6 sm:p-8 flex flex-col items-center text-center transition-all">
+
+    <!-- 상단 타이틀 영역 -->
+    <header class="mb-5 flex flex-col items-center">
+      <div class="inline-flex items-center gap-2 bg-cream-soft text-choco-medium px-4 py-1.5 rounded-full text-sm font-bold mb-2.5 shadow-inner">
+        <span>🐾</span>
+        <span>힐링 강아지 사진관</span>
+        <span>🐾</span>
+      </div>
+      <h1 class="font-title text-3xl sm:text-4xl text-choco-dark tracking-wide flex items-center justify-center gap-2">
+        <span>오늘의 귀여운 댕댕이</span>
+        <span class="inline-block animate-wiggle text-3xl sm:text-4xl">🐶</span>
+      </h1>
+      <p class="text-choco-light text-sm sm:text-base mt-1">
+        버튼을 누르면 새로운 강아지 친구가 찾아와요!
+      </p>
+    </header>
+
+    <!-- 강아지 사진 액자 영역 -->
+    <section class="w-full relative mb-6">
+      <div class="relative w-full aspect-[4/3] sm:aspect-square max-h-[420px] bg-cream-soft rounded-[1.75rem] border-4 border-white shadow-[0_8px_24px_rgba(92,64,51,0.12)] overflow-hidden flex items-center justify-center">
+
+        <!-- 1. 로딩 오버레이 (API 호출 및 이미지 렌더링 완료 전까지 표시) -->
+        <div
+          id="loading-overlay"
+          class="absolute inset-0 z-20 bg-cream-soft/95 backdrop-blur-xs flex flex-col items-center justify-center gap-3 p-4 transition-opacity duration-300"
+          role="status"
+          aria-live="polite"
+        >
+          <!-- 통통 튀는 강아지 발바닥 스피너 -->
+          <div class="w-16 h-16 rounded-full bg-white shadow-md flex items-center justify-center animate-bounce text-peach-main">
+            <svg class="w-9 h-9" viewBox="0 0 64 64" fill="currentColor">
+              <ellipse cx="32" cy="42" rx="14" ry="11" />
+              <circle cx="15" cy="27" r="6" />
+              <circle cx="26" cy="19" r="6.5" />
+              <circle cx="38" cy="19" r="6.5" />
+              <circle cx="49" cy="27" r="6" />
+            </svg>
+          </div>
+          <p class="font-title text-xl sm:text-2xl text-choco-dark tracking-wide">
+            불러오는 중...
+          </p>
+          <span class="text-xs sm:text-sm text-choco-light">
+            귀여운 친구가 달려오고 있어요 🐾
+          </span>
+        </div>
+
+        <!-- 2. 에러 안내 박스 (alert 대신 인라인 UI 사용) -->
+        <div
+          id="error-box"
+          class="hidden absolute inset-0 z-30 bg-cream-soft flex flex-col items-center justify-center gap-3 p-6 text-center"
+        >
+          <span class="text-4xl">🥺</span>
+          <p id="error-message" class="font-title text-lg text-choco-dark">
+            강아지를 불러오는 데 실패했어요.
+          </p>
+          <p class="text-sm text-choco-light">
+            잠시 후 아래 버튼을 눌러 다시 시도해 주세요!
+          </p>
+        </div>
+
+        <!-- 3. 실제 강아지 이미지 -->
+        <img
+          id="dog-image"
+          src=""
+          alt="랜덤 강아지 사진"
+          class="w-full h-full object-cover rounded-[1.5rem] opacity-0 transition-opacity duration-500"
+        />
+
+        <!-- 사진 우측 하단 견종 뱃지 (URL에서 추출) -->
+        <div
+          id="breed-badge"
+          class="hidden absolute bottom-3 right-3 z-10 bg-white/90 backdrop-blur-xs text-choco-dark border border-cream-border px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold shadow-sm"
+        >
+          🐕 <span id="breed-name">귀여운 강아지</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 컨트롤 영역 ('다른 강아지 보기' 버튼) -->
+    <footer class="w-full flex flex-col items-center gap-3">
+      <button
+        id="next-dog-btn"
+        type="button"
+        class="w-full sm:w-auto min-w-[230px] bg-peach-main hover:bg-peach-hover active:bg-peach-active disabled:opacity-60 disabled:cursor-not-allowed text-white font-title text-xl sm:text-2xl px-8 py-4 rounded-full shadow-[0_6px_0_#E57A57] active:shadow-[0_2px_0_#E57A57] active:translate-y-1 transition-all duration-150 flex items-center justify-center gap-2.5 cursor-pointer"
+      >
+        <span>다른 강아지 보기</span>
+        <span class="text-2xl">🦴</span>
+      </button>
+
+      <p class="text-xs text-choco-light mt-1">
+        지금까지 만난 강아지: <span id="dog-counter" class="font-bold text-choco-medium">0</span>마리
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * Dog CEO API를 사용하여 랜덤 강아지 이미지를 가져오고
+     * 로딩 상태('불러오는 중...') 및 화면 렌더링을 관리하는 스크립트입니다.
+     */
+    const API_URL = 'https://dog.ceo/api/breeds/image/random';
+
+    // DOM 요소 참조
+    const dogImageEl = document.getElementById('dog-image');
+    const loadingOverlayEl = document.getElementById('loading-overlay');
+    const errorBoxEl = document.getElementById('error-box');
+    const errorMessageEl = document.getElementById('error-message');
+    const nextDogBtnEl = document.getElementById('next-dog-btn');
+    const breedBadgeEl = document.getElementById('breed-badge');
+    const breedNameEl = document.getElementById('breed-name');
+    const dogCounterEl = document.getElementById('dog-counter');
+
+    let isLoading = false;
+    let viewedCount = 0;
+
+    /**
+     * 이미지 URL에서 견종 이름을 깔끔하게 추출하는 헬퍼 함수
+     * 예: https://images.dog.ceo/breeds/retriever-golden/n02099601_123.jpg -> Golden Retriever
+     */
+    function extractBreedName(imageUrl) {
+      try {
+        const parts = imageUrl.split('/breeds/');
+        if (parts.length < 2) return '귀여운 댕댕이';
+        const rawBreed = parts[1].split('/')[0];
+        return rawBreed
+          .split('-')
+          .reverse()
+          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(' ');
+      } catch (e) {
+        return '귀여운 댕댕이';
+      }
+    }
+
+    /**
+     * 로딩 상태를 켜고 끄는 UI 제어 함수
+     */
+    function setLoadingState(loading) {
+      isLoading = loading;
+      nextDogBtnEl.disabled = loading;
+
+      if (loading) {
+        errorBoxEl.classList.add('hidden');
+        loadingOverlayEl.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+        dogImageEl.classList.remove('animate-popIn');
+        dogImageEl.classList.add('opacity-0');
+      } else {
+        loadingOverlayEl.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          if (!isLoading) {
+            loadingOverlayEl.classList.add('hidden');
+          }
+        }, 300);
+      }
+    }
+
+    /**
+     * Dog CEO API에서 새 강아지 사진을 가져와 화면에 표시하는 비동기 함수
+     */
+    async function fetchRandomDog() {
+      if (isLoading) return;
+      setLoadingState(true);
+
+      try {
+        // 1. Dog CEO API 호출
+        const response = await fetch(API_URL, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`서버 응답 오류 (${response.status})`);
+        }
+
+        const data = await response.json();
+        if (data.status !== 'success' || !data.message) {
+          throw new Error('올바르지 않은 이미지 데이터입니다.');
+        }
+
+        const imageUrl = data.message;
+
+        // 2. 실제 이미지 파일이 브라우저에 완전히 다운로드될 때까지 대기
+        // (이미지가 완전히 준비된 후 '불러오는 중...'을 숨기기 위함)
+        await new Promise((resolve, reject) => {
+          const preloader = new Image();
+          preloader.onload = () => resolve();
+          preloader.onerror = () => reject(new Error('이미지를 불러오지 못했습니다.'));
+          preloader.src = imageUrl;
+        });
+
+        // 3. 이미지 및 견종 정보 업데이트
+        dogImageEl.src = imageUrl;
+        const breedLabel = extractBreedName(imageUrl);
+        breedNameEl.textContent = breedLabel;
+        dogImageEl.alt = `${breedLabel} 사진`;
+        breedBadgeEl.classList.remove('hidden');
+
+        // 4. 카운트 증가 및 애니메이션 적용
+        viewedCount += 1;
+        dogCounterEl.textContent = viewedCount;
+
+        setLoadingState(false);
+        dogImageEl.classList.remove('opacity-0');
+        dogImageEl.classList.add('animate-popIn');
+
+      } catch (error) {
+        console.error('강아지 사진 로드 중 오류:', error);
+        setLoadingState(false);
+        breedBadgeEl.classList.add('hidden');
+        errorMessageEl.textContent = '강아지를 불러오는 중 문제가 생겼어요!';
+        errorBoxEl.classList.remove('hidden');
+      }
+    }
+
+    // 버튼 클릭 이벤트 연결
+    nextDogBtnEl.addEventListener('click', fetchRandomDog);
+
+    // 페이지가 열리자마자 바로 첫 번째 강아지 사진 로드
+    window.addEventListener('DOMContentLoaded', fetchRandomDog);
+  </script>
+</body>
+</html>
